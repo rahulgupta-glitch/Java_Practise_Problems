@@ -1,0 +1,39 @@
+import java.util.Scanner;
+public class Problem2 {
+    public static int paths(int floor,int blocked[]){
+        int m = 1000000007;
+        boolean[] isBlocked = new boolean[floor + 1];
+        for (int n : blocked) {
+            isBlocked[n] = true;
+        }
+        if (isBlocked[floor]) {
+            return 0;
+        }
+        long[] dp = new long[floor + 1];
+        dp[0] = 1;
+        for (int i = 1; i <= floor; i++) {
+
+            if (isBlocked[i]) {
+                dp[i] = 0;
+            } else {
+                long oneStep = dp[i - 1];
+                long twoSteps = (i >= 2) ? dp[i - 2] : 0;
+                long threeSteps=(i>=3)?dp[i-3]:0;
+                dp[i] = (oneStep + twoSteps+threeSteps) %m;
+            }
+        }
+
+        return (int) dp[floor];
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int floor= sc.nextInt();
+        System.out.println("Enter no of floors blocked:");
+        int b= sc.nextInt();
+        int blocked[]=new int[b];
+        for (int i = 0; i < b; i++) {
+            blocked[i]= sc.nextInt();
+        }
+        System.out.println(paths(floor,blocked));
+    }
+}
